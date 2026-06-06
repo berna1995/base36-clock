@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base36 Unix Epoch Clock</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 5rem;
+            font-weight: bold;
+            overflow: hidden;
+            text-transform: uppercase; /* Optional: makes base36 letters uppercase for better readability */
+        }
+
+        #clock {
+            text-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+            letter-spacing: 0.15em;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock"></div>
+
+    <script>
+        function updateClock() {
+            // Get the current Unix timestamp in seconds
+            const unixTimeInSeconds = Math.floor(Date.now() / 1000);
+
+            // Convert the entire timestamp directly to base36
+            const base36String = unixTimeInSeconds.toString(36);
+
+            // Update the DOM
+            document.getElementById('clock').textContent = base36String;
+        }
+
+        // Initialize immediately, then update every second
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
